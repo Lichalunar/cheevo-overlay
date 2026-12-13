@@ -1,10 +1,10 @@
 mod utils;
-use utils::util as utilities;
+use utils::helpers as helpers;
 
 fn main() {
-    let username = utilities::get_data("username");
+    let username = helpers::get_data("username");
     println!("Username is {:?}", username);
 
-    let api_key = utilities::get_data("API key");
+    let api_key = helpers::get_data("API key");
     println!("API key is {:?}", api_key);
 }
