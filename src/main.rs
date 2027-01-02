@@ -9,20 +9,11 @@ fn main() {
 
     let api_key = helpers::get_data("API key");
 
-    let recently_played_games =
-        api_handler::api_request(&api_key, APIType::RecentlyPlayedGames { username });
+    let game_info_and_user_progress =
+        api_handler::api_request(&api_key, APIType::GameInfoAndUserProgress { username, game_id: 1 });
 
-    match recently_played_games {
+    match game_info_and_user_progress {
         Ok(body) => println!("{body}"),
-        Err(err) => println!("There was an error with recently: {}", err),
-    }
-    
-
-    let game_extended_details =
-        api_handler::api_request(&api_key, APIType::GameExtendedDetails { game_id: 1 });
-
-    match game_extended_details {
-        Ok(body) => println!("{body}"),
-        Err(err) => println!("There was an error with extended: {}", err),
+        Err(err) => println!("There was an error with game_info: {}", err),
     }
 }

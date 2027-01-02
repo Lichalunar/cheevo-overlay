@@ -1,6 +1,6 @@
 pub enum APIType {
     RecentlyPlayedGames { username: String },
-    GameExtendedDetails { game_id: u32 },
+    GameInfoAndUserProgress { username: String, game_id: u32 },
 }
 
 const BASE_URL: &str = "https://retroachievements.org/API/";
@@ -9,7 +9,7 @@ impl APIType {
     fn path(&self) -> &'static str {
         match self {
             APIType::RecentlyPlayedGames { .. } => "API_GetUserRecentlyPlayedGames.php",
-            APIType::GameExtendedDetails { .. } => "API_GetGameExtended.php",
+            APIType::GameInfoAndUserProgress { .. } => "API_GetGameInfoAndUserProgress.php",
         }
     }
 
@@ -19,8 +19,8 @@ impl APIType {
                 vec![("u", username.clone()), ("c", "3".to_owned())]
             }
 
-            APIType::GameExtendedDetails { game_id } => {
-                vec![("i", game_id.to_string())]
+            APIType::GameInfoAndUserProgress { username,game_id } => {
+                vec![("u", username.clone()),("g", game_id.to_string()), ("a", "1".to_owned())]
             }
         }
     }
